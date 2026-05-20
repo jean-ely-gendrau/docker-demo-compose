@@ -1,0 +1,18 @@
+
+services:
+
+  # "site" est le nom qu'on donne au service (on le choisit librement)
+  site:
+    # On utilise l'image officielle Nginx, déjà toute prête
+    image: nginx
+
+    # On rend le conteneur accessible sur http://localhost:8080
+    # Format "HOTE:CONTENEUR" -> 8080 sur ta machine = 80 dans le conteneur
+    ports:
+      - "8080:80"
+
+    # On "branche" notre dossier site/ dans le conteneur.
+    # Nginx affiche ce qu'il trouve dans /usr/share/nginx/html.
+    # ":ro" = read-only (le conteneur ne peut pas modifier nos fichiers)
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
